@@ -1,0 +1,54 @@
+/* Estilos específicos para el catálogo */
+
+.catalogo-card {
+    width: 180px; /* ancho fijo para carrusel */
+    min-width: 180px;
+    border-radius: 0.8rem;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(4, 20, 44, 0.08);
+    transition: transform 0.25s ease;
+}
+
+.catalogo-card:hover {
+    transform: translateY(-5px);
+}
+
+.catalogo-card img {
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Títulos y textos */
+.catalogo-card .card-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.catalogo-card .card-text {
+    font-size: 0.8rem;
+}
+
+/* Carrusel horizontal */
+.d-flex.overflow-auto {
+    scrollbar-width: thin;
+    scrollbar-color: var(--c-accent-1) var(--c-accent-3);
+}
+
+.d-flex.overflow-auto::-webkit-scrollbar {
+    height: 8px;
+}
+
+.d-flex.overflow-auto::-webkit-scrollbar-track {
+    background: var(--c-accent-3);
+}
+
+.d-flex.overflow-auto::-webkit-scrollbar-thumb {
+    background-color: var(--c-accent-1);
+    border-radius: 4px;
+}
+
+/* Títulos de secciones */
+h3 {
+    color: var(--c-1);
+    font-weight: 600;
+}

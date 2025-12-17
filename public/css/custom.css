@@ -1,0 +1,25 @@
+/* ----- Mover el sidebar principal a la derecha ----- */
+.main-sidebar {
+    left: auto !important;
+    right: 0 !important;
+}
+
+/* ----- Mover el contenido para dejar espacio a la derecha ----- */
+.content-wrapper,
+.main-footer,
+.main-header {
+    margin-left: 0 !important;
+    margin-right: 250px !important;
+    /* Ajustar al ancho del sidebar */
+}
+
+/* ----- Ajuste cuando el sidebar está colapsado (sidebar-mini) ----- */
+body.sidebar-mini.sidebar-collapse .main-sidebar {
+    width: 80px !important;
+}
+
+body.sidebar-mini.sidebar-collapse .content-wrapper,
+body.sidebar-mini.sidebar-collapse .main-footer,
+body.sidebar-mini.sidebar-collapse .main-header {
+    margin-right: 80px !important;
+}

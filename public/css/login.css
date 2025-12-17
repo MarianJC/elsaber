@@ -1,0 +1,134 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html, body {
+    height: 100%;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Lado izquierdo: imagen con overlay */
+.left {
+    flex: 1;
+    background: url('/images/fondol.png') center/cover no-repeat;
+    display: none;
+    position: relative;
+}
+
+.left .overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+}
+
+.left .logo {
+    height: 150px;
+    margin-bottom: 15px;
+}
+
+.left h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.left p {
+    font-size: 1.1rem;
+}
+
+/* Lado derecho */
+.right {
+    flex: 1;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    gap: 20px; /* espacio uniforme entre h2, p y form */
+}
+
+.right h2 {
+    color: #040424;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+.right p {
+    text-align: center;
+    color: #000;
+    margin: 0 0 20px 0;
+}
+
+.right form {
+    width: 100%;
+    max-width: 400px;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* espacio entre inputs */
+}
+
+.right label {
+    font-weight: bold;
+    color: #000016;
+}
+
+.right input {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.right button {
+    width: 100%;
+    padding: 11px;
+    background-color: #000016;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.02rem;
+}
+
+.right button:hover {
+    background-color: #0e132c;
+    transform: scale(1.02);
+}
+
+.register {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.register a {
+    color: #000016;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.register a:hover {
+    text-decoration: underline;
+}
+
+@media (min-width: 992px) {
+    .left {
+        display: block;
+    }
+}

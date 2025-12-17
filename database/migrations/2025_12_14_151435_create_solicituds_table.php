@@ -1,0 +1,33 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('solicituds', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('usuario_id')->constrained('users');
+            $table->foreignId('libro_id')->constrained();
+            $table->foreignId('ejemplar_id')->constrained();
+            $table->enum('estado', ['pendiente', 'cancelada', 'convertida'])
+                ->default('pendiente');
+            $table->timestamp('fecha_limite_recoger');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('solicituds');
+    }
+};

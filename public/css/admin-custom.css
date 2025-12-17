@@ -1,0 +1,512 @@
+/* =========================================================
+   ADMINLTE - ESTILOS PERSONALIZADOS (MODERNO / SAAS DASHBOARD)
+   Inspirado en diseño limpio, plano y profesional
+   ========================================================= */
+
+/* ==============================
+   VARIABLES DE COLOR
+   ============================== */
+
+:root {
+    /* Colores principales */
+    --primary-dark: #0f3d3e;     /* Sidebar */
+    --primary: #1f7a74;          /* Acento principal */
+    --primary-soft: #4fb3a2;     /* Hover / secundarios */
+
+    /* Fondos */
+    --bg-main: #f4f8f7;          /* Fondo general */
+    --bg-card: #ffffff;          /* Cards */
+    --bg-soft: #e6f2f0;          /* Hover suaves */
+
+    /* Texto */
+    --text-dark: #1e2d2f;
+    --text-muted: #6b8f8a;
+
+    /* Bordes y sombras */
+    --border-soft: #d9e7e4;
+}
+
+/* ==============================
+   PANEL GENERAL
+   ============================== */
+
+body {
+    background-color: var(--bg-main) !important;
+    color: var(--text-dark);
+}
+
+/* ==============================
+   SIDEBAR
+   ============================== */
+
+.main-sidebar {
+    background-color: var(--primary-dark) !important;
+}
+
+/* Logo */
+.brand-link {
+    background-color: var(--primary-dark) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Texto sidebar */
+.main-sidebar .nav-link {
+    color: #dcefed !important;
+    font-size: 0.95rem;
+    border-radius: 0.6rem;
+    margin: 2px 6px;
+    transition: all 0.25s ease;
+}
+
+/* Ítem activo */
+.nav-sidebar .nav-item > .nav-link.active {
+    background-color: var(--primary) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+/* Hover */
+.nav-sidebar .nav-item > .nav-link:hover {
+    background-color: rgba(255,255,255,0.08) !important;
+    color: #ffffff !important;
+}
+
+/* ==============================
+   HEADER / NAVBAR
+   ============================== */
+
+.main-header.navbar {
+    background-color: var(--bg-card) !important;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.main-header.navbar .nav-link,
+.main-header.navbar i {
+    color: var(--text-dark) !important;
+    transition: color 0.25s ease;
+}
+
+.main-header.navbar .nav-link:hover {
+    color: var(--primary) !important;
+}
+
+/* ==============================
+   CONTENIDO
+   ============================== */
+
+.content-wrapper {
+    background-color: transparent;
+    padding: 1.2rem;
+}
+
+/* Títulos */
+.content-header h1 {
+    font-weight: 600;
+    color: #000;
+}
+
+/* ==============================
+   CARDS
+   ============================== */
+
+.card {
+    background-color: var(--bg-card);
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.card-header {
+    background-color: transparent;
+    border-bottom: 1px solid var(--border-soft);
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+/* ==============================
+   TABLAS
+   ============================== */
+
+.table thead {
+    background-color: var(--bg-soft);
+    color: #000;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.table-hover tbody tr:hover {
+    background-color: var(--bg-soft);
+}
+
+/* ==============================
+   BOTONES PRINCIPALES
+   ============================== */
+
+.btn-info {
+    background-color: var(--primary);
+    border: none;
+    color: #ffffff;
+    border-radius: 0.6rem;
+    transition: all 0.25s ease;
+}
+
+.btn-info:hover {
+    background-color: var(--primary-soft);
+    color: #ffffff;
+}
+
+/* ==============================
+   BOTONES DE ACCIÓN (ICONOS)
+   ============================== */
+
+.btn-action {
+    width: 36px;
+    height: 36px;
+    border-radius: 0.6rem;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 3px;
+    background-color: var(--bg-soft);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* Editar */
+.btn-edit {
+    color: var(--primary);
+}
+
+.btn-edit:hover {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+/* Eliminar */
+.btn-delete {
+    color: #c0392b;
+}
+
+.btn-delete:hover {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* ==============================
+   DATA TABLES
+   ============================== */
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    border-radius: 0.5rem;
+    margin: 0 2px;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background-color: var(--primary) !important;
+    color: #ffffff !important;
+    border: none;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background-color: var(--primary-soft) !important;
+    color: #ffffff !important;
+    border: none;
+}
+
+/* ==============================
+   FORMULARIOS
+   ============================== */
+
+.form-control,
+.form-control-lg {
+    border-radius: 0.6rem;
+    border: 1px solid var(--border-soft);
+}
+
+.form-control:focus,
+.form-control-lg:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.15rem rgba(79,179,162,0.25);
+}
+
+/* ==============================
+   TRANSICIONES GENERALES
+   ============================== */
+
+a,
+button {
+    transition: all 0.25s ease-in-out;
+}
+
+/* =========================================================
+   BADGES TIPO (Físico / Digital)
+   ========================================================= */
+
+.badge-tipo {
+    padding: 0.35em 0.8em;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: 999px;
+    display: inline-block;
+    letter-spacing: 0.3px;
+    border: 1px solid transparent;
+    line-height: 1.2;
+}
+
+.badge-fisico {
+    background-color: rgba(79, 179, 162, 0.18);
+    color: var(--primary);
+    border-color: rgba(79, 179, 162, 0.35);
+}
+
+.badge-digital {
+    background-color: rgba(31, 122, 116, 0.15);
+    color: var(--primary-dark);
+    border-color: rgba(31, 122, 116, 0.35);
+}
+
+/* =========================================================
+   BADGES ESTADO EJEMPLARES
+   ========================================================= */
+
+.badge-estado {
+    padding: 0.35em 0.8em;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: 999px;
+    display: inline-block;
+    border: 1px solid transparent;
+    line-height: 1.2;
+}
+
+.badge-si {
+    background-color: rgba(192, 57, 43, 0.15);
+    color: #c0392b;
+    border-color: rgba(192, 57, 43, 0.35);
+}
+
+.badge-no {
+    background-color: rgba(79, 179, 162, 0.18);
+    color: var(--primary);
+    border-color: rgba(79, 179, 162, 0.35);
+}
+
+.badge-disponible {
+    background-color: rgba(79, 179, 162, 0.18);
+    color: var(--primary);
+    border-color: rgba(79, 179, 162, 0.35);
+}
+
+.badge-reservado {
+    background-color: rgba(31, 122, 116, 0.15);
+    color: var(--primary-dark);
+    border-color: rgba(31, 122, 116, 0.35);
+}
+
+.badge-prestado {
+    background-color: rgba(107, 143, 138, 0.18);
+    color: var(--text-muted);
+    border-color: rgba(107, 143, 138, 0.35);
+}
+
+.badge-extraviado {
+    background-color: rgba(192, 57, 43, 0.15);
+    color: #c0392b;
+    border-color: rgba(192, 57, 43, 0.35);
+}
+
+/* =========================================================
+   BADGES PRÉSTAMOS
+   ========================================================= */
+
+.badge-prestamo {
+    padding: 0.35em 0.8em;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: 999px;
+    display: inline-block;
+    border: 1px solid transparent;
+    line-height: 1.2;
+}
+
+.badge-activo {
+    background-color: rgba(31, 122, 116, 0.18);
+    color: var(--primary-dark);
+    border-color: rgba(31, 122, 116, 0.35);
+}
+
+.badge-devuelto {
+    background-color: rgba(79, 179, 162, 0.18);
+    color: var(--primary);
+    border-color: rgba(79, 179, 162, 0.35);
+}
+
+/* =========================================================
+   BADGES SOLICITUDES
+   ========================================================= */
+
+.badge-solicitud {
+    padding: 0.35em 0.8em;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: 999px;
+    display: inline-block;
+    border: 1px solid transparent;
+    line-height: 1.2;
+}
+
+.badge-pendiente {
+    background-color: rgba(241, 196, 15, 0.18);
+    color: #b7950b;
+    border-color: rgba(241, 196, 15, 0.35);
+}
+
+.badge-cancelada {
+    background-color: rgba(149, 165, 166, 0.18);
+    color: #7f8c8d;
+    border-color: rgba(149, 165, 166, 0.35);
+}
+
+.badge-convertida {
+    background-color: rgba(79, 179, 162, 0.18);
+    color: var(--primary);
+    border-color: rgba(79, 179, 162, 0.35);
+}
+
+/* =========================================================
+   BADGES ROL USUARIOS
+   ========================================================= */
+
+.badge-rol {
+    padding: 0.35em 0.8em;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: 999px;
+    display: inline-block;
+    border: 1px solid transparent;
+    line-height: 1.2;
+}
+
+.badge-admin {
+    background-color: rgba(241, 196, 15, 0.18);
+    color: #b7950b;
+    border-color: rgba(241, 196, 15, 0.35);
+}
+
+.badge-normal {
+    background-color: rgba(79, 179, 162, 0.18);
+    color: var(--primary);
+    border-color: rgba(79, 179, 162, 0.35);
+}
+
+.badge-premium {
+    background-color: rgba(46, 204, 113, 0.18);
+    color: #27ae60;
+    border-color: rgba(46, 204, 113, 0.35);
+}
+
+/* ==============================
+   BOTÓN EXPORTAR EXCEL
+   ============================== */
+
+.btn-export {
+    background-color: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 0.6rem;
+    font-size: 0.9rem;
+    padding: 0.45rem 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: all 0.25s ease;
+}
+
+.btn-export i {
+    font-size: 0.95rem;
+}
+
+.btn-export:hover {
+    background-color: var(--primary-soft);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   KPI CARDS
+   ========================================================= */
+
+.kpi-card {
+    display: flex;
+    align-items: center;
+    padding: 1.2rem;
+    border-radius: 1rem;
+    background-color: var(--bg-card);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    border: none;
+    height: 100%;
+}
+
+.kpi-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: #ffffff;
+    margin-right: 1rem;
+}
+
+.kpi-primary {
+    background-color: var(--primary);
+}
+
+.kpi-success {
+    background-color: #2ecc71;
+}
+
+.kpi-warning {
+    background-color: #f39c12;
+}
+
+.kpi-danger {
+    background-color: #e74c3c;
+}
+
+.kpi-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.kpi-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.kpi-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+/* =========================================================
+   DASHBOARD CARDS (GRÁFICOS)
+   ========================================================= */
+
+.dashboard-card {
+    border-radius: 1rem;
+    border: none;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.dashboard-card .card-header {
+    background-color: transparent;
+    border-bottom: 1px solid var(--border-soft);
+    font-weight: 600;
+    color: var(--text-dark);
+}
