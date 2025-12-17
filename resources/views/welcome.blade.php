@@ -17,7 +17,7 @@
         <div class="flex flex-col items-center justify-center min-h-screen bg-black bg-opacity-40">
             <!-- Main Title -->
             <h1 class="text-5xl font-bold text-white text-center mb-4">
-                BIBLIOTECA "EL SABER""
+                BIBLIOTECA "PEDRO P. DIAZ""
             </h1>
             <h2 class="text-xl text-white text-center mb-8">
                 Todo el universo de la lectura, al alcance de tu mano digital.
