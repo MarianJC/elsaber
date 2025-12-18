@@ -3,7 +3,7 @@
 @section('content')
 <div class="row">
     {{-- Sidebar --}}
-    <div class="col-md-3">
+    <div class="col-md-3 d-flex">
         @include('usuario.sidebar')
     </div>
 

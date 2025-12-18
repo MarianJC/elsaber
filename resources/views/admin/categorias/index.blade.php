@@ -24,6 +24,7 @@
             <table id="tablaCategorias" class="table table-hover table-bordered align-middle">
                 <thead class="text-center">
                     <tr>
+                        <th style="display:none">ID</th>
                         <th>Nombre</th>
                         <th style="width: 160px">Acciones</th>
                     </tr>
@@ -31,6 +32,7 @@
                 <tbody>
                     @foreach ($categorias as $c)
                         <tr>
+                            <td style="display:none">{{ $c->id }}</td>
                             <td>{{ $c->nombre }}</td>
                             <td class="text-center">
                                 <a href="{{ route('categorias.edit', $c) }}" class="btn-action btn-edit" title="Editar">
@@ -85,11 +87,6 @@
         </div>
     </div>
 @stop
-@section('footer')
-    <div class="text-center">
-        Biblioteca del IESTP“Pedro P. Díaz” <br>Copyright &copy; {{ date('Y') }} 
-    </div>
-@stop
 @section('js')
     <script>
         $(document).ready(function() {
@@ -99,7 +96,15 @@
                 },
                 pageLength: 10,
                 lengthChange: false,
-                responsive: true
+                responsive: true,
+                order: [
+                    [0, 'desc']
+                ],
+                columnDefs: [{
+                    targets: 0,
+                    visible: false,
+                    searchable: false
+                }]
             });
         });
     </script>

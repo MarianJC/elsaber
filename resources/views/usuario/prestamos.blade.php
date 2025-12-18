@@ -15,10 +15,11 @@
             @if ($prestamos->isEmpty())
                 <div class="alert alert-info rounded-4 shadow-sm">No tienes préstamos activos.</div>
             @else
-                <div class="table-responsive">
+                <div class="table-responsive p-2">
                     <table id="prestamosTable" class="table table-striped align-middle rounded-4" style="background:#fff;">
                         <thead>
                             <tr style="background: linear-gradient(90deg, #67abbf, #afd7de); color: #04142c;">
+                                <th>#</th>
                                 <th>Portada</th>
                                 <th>Título</th>
                                 <th>Autor</th>
@@ -31,6 +32,7 @@
                         <tbody>
                             @foreach ($prestamos as $prestamo)
                             <tr class="align-middle">
+                                <td>PR-{{ str_pad($prestamo->id, 6, '0', STR_PAD_LEFT) }}</td>
                                 <td>
                                     <img src="{{ $prestamo->libro->portada ? asset('storage/'.$prestamo->libro->portada) : 'https://ui-avatars.com/api/?name='.$prestamo->libro->titulo }}"
                                          alt="{{ $prestamo->libro->titulo }}" style="width:50px; height:70px; object-fit:cover; border-radius:6px; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">

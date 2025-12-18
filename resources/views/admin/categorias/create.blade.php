@@ -5,7 +5,7 @@
 @section('content_header')
     <div class="d-flex align-items-center">
         <i class="fas fa-tags fa-lg mr-2"></i>
-        <h1 class="mb-0">Nueva categoría</h1>
+        <h1 class="mb-0">Nueva Categoría</h1>
     </div>
 @endsection
 
@@ -20,7 +20,7 @@
                     @csrf
 
                     <div class="form-group">
-                        <label class="font-weight-semibold">Nombre de la categoría:</label>
+                        <label class="font-weight-semibold">Nombre de la Categoría:</label>
                         <input type="text"
                                name="nombre"
                                class="form-control form-control-md"

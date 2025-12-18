@@ -6,6 +6,7 @@
 @section('adminlte_css')
     {{-- <link rel="stylesheet" href="{{ asset('css/custom.css') }}"> --}}
     <link rel="stylesheet" href="{{ asset('css/admin-custom.css') }}">
+    <link rel="icon" href="{{ asset('images/favicon.png') }}" type="image/png">
     @stack('css')
     @yield('css')
 @stop

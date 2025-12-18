@@ -14,7 +14,7 @@ class UsuarioController extends Controller
 {
     public function index(Request $request)
     {
-        $usuarios = \App\Models\User::all();
+        $usuarios = User::orderBy('id', 'desc')->get();
 
         if ($request->has('export') && $request->export == 'excel') {
             return Excel::download(new UsuariosExport, 'usuarios.xlsx');
@@ -148,17 +148,21 @@ class UsuarioController extends Controller
      * @param \Illuminate\Http\Request $request
      * @return \Illuminate\Http\RedirectResponse
      */
+
     public function cambiarPremium(Request $request)
     {
-        /** @var \App\Models\User $user */
         $user = Auth::user();
 
-        // assignRole viene del trait HasRoles de Spatie
-        $user->assignRole('premium');
+        // Reemplaza todos los roles actuales por 'premium'
+        $user->syncRoles(['premium']);
 
-        // registramos fecha y monto simulado
-        session()->flash('success', 'Ahora eres usuario Premium!');
+        // Mensaje para el toast
+        session()->flash('toast_success', '¡Ahora eres usuario Premium!');
 
         return redirect()->route('usuario.cuenta');
+    }
+    public function mostrarPagoPremium()
+    {
+        return view('usuario.premium'); // tu vista Blade con el formulario
     }
 }

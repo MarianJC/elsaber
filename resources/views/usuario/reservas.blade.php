@@ -15,21 +15,24 @@
             @if ($reservas->isEmpty())
                 <div class="alert alert-info rounded-4 shadow-sm">No tienes reservas activas.</div>
             @else
-                <div class="table-responsive">
+                <div class="table-responsive p-2">
                     <table id="reservasTable" class="table table-striped align-middle rounded-4" style="background:#fff;">
                         <thead>
                             <tr style="background: linear-gradient(90deg, #67abbf, #afd7de); color: #04142c;">
+                                <th>#</th>
                                 <th>Portada</th>
                                 <th>Título</th>
                                 <th>Autor</th>
                                 <th>Ejemplar</th>
                                 <th>Fecha Solicitud</th>
+                                <th>Fecha Limite</th>
                                 <th>Estado</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($reservas as $reserva)
                             <tr class="align-middle">
+                                <td>SO-{{ str_pad($reserva->id, 6, '0', STR_PAD_LEFT) }}</td>
                                 <td>
                                     <img src="{{ $reserva->libro->portada ? asset('storage/'.$reserva->libro->portada) : 'https://ui-avatars.com/api/?name='.$reserva->libro->titulo }}"
                                          alt="{{ $reserva->libro->titulo }}" style="width:50px; height:70px; object-fit:cover; border-radius:6px; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
@@ -38,6 +41,7 @@
                                 <td>{{ $reserva->libro->autor ?? 'Desconocido' }}</td>
                                 <td>{{ $reserva->ejemplar->codigo ?? 'N/A' }}</td>
                                 <td>{{ \Carbon\Carbon::parse($reserva->created_at)->format('d/m/Y') }}</td>
+                                <td>{{ \Carbon\Carbon::parse($reserva->fecha_limite_recoger)->format('d/m/Y H:i') }}</td>
                                 <td>
                                     @php
                                         $estadoClass = match($reserva->estado) {

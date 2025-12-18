@@ -3,7 +3,6 @@
 namespace App\Charts;
 
 use ConsoleTVs\Charts\Classes\Chartjs\Chart;
-use App\Models\Libro;
 
 class LibrosPorTipoChart extends Chart
 {
@@ -12,13 +11,22 @@ class LibrosPorTipoChart extends Chart
      *
      * @return void
      */
-    public function __construct(array $data = [])
+    public function __construct()
     {
         parent::__construct();
 
-        $this->labels(['Físicos', 'Digitales']);
-
-        $this->dataset('Libros por tipo', 'bar', $data)
-             ->backgroundColor(['#4CAF50','#2196F3']);
+        $this->options([
+            'responsive' => true,
+            'maintainAspectRatio' => false,
+            'plugins' => "
+    {
+        legend: {
+            display: true,
+            position: 'bottom'
+        }
+    }
+    ",
+            'cutout' => '65%' // solo para doughnut
+        ]);
     }
 }

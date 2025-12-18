@@ -14,7 +14,7 @@ class PrestamoController extends Controller
     public function index(Request $request)
     {
         $prestamos = Prestamo::with('usuario', 'libro', 'ejemplar')
-            ->orderBy('created_at', 'desc')
+            ->orderBy('id', 'desc')
             ->get();
 
         if ($request->has('export') && $request->export == 'excel') {

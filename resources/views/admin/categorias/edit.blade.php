@@ -5,7 +5,7 @@
 @section('content_header')
     <div class="d-flex align-items-center">
         <i class="fas fa-edit fa-lg mr-2"></i>
-        <h1 class="mb-0">Editar categoría</h1>
+        <h1 class="mb-0">Editar Categoría</h1>
     </div>
 @endsection
 
@@ -21,7 +21,7 @@
                     @method('PUT')
 
                     <div class="form-group">
-                        <label class="font-weight-semibold">Nombre de la categoría:</label>
+                        <label class="font-weight-semibold">Nombre de la Categoría:</label>
                         <input type="text"
                                name="nombre"
                                class="form-control form-control-md"

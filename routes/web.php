@@ -51,8 +51,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/mis-prestamos', [UsuarioController::class, 'prestamos'])->name('usuario.prestamos');
         Route::get('/mis-reservas', [UsuarioController::class, 'reservas'])->name('usuario.reservas');
         Route::get('/mi-cuenta', [UsuarioController::class, 'cuenta'])->name('usuario.cuenta');
-
         Route::post('/cambiar-premium', [UsuarioController::class, 'cambiarPremium'])->name('usuario.premium');
+        Route::get('/premium', [UsuarioController::class, 'mostrarPagoPremium'])->name('usuario.pago-premium');
 
         // Ruta para crear solicitud de libro
         Route::post('/solicitudes/{libro}', [SolicitudController::class, 'store'])->name('solicitudes.store');

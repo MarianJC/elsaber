@@ -22,7 +22,7 @@
             <table id="tablaUsuarios" class="table table-hover table-bordered align-middle">
                 <thead class="text-center">
                     <tr>
-                        <th>ID</th>
+                        <th style="display:none">ID</th>
                         <th>Nombre</th>
                         <th>Email</th>
                         <th>Rol</th>
@@ -37,13 +37,13 @@
                         @php
                             $rol = $user->getRoleNames()->first();
                             $rolClase = match ($rol) {
-                                'admin' => 'badge-admin',
-                                'normal' => 'badge-normal',
-                                'premium' => 'badge-premium',
+                                'admin' => 'badge-base badge-admin',
+                                'normal' => 'badge-base badge-normal',
+                                'premium' => 'badge-base badge-premium',
                             };
                         @endphp
                         <tr>
-                            <td>{{ $user->id }}</td>
+                            <td style="display:none">{{ $user->id }}</td>
                             <td>{{ $user->name }}</td>
                             <td>{{ $user->email }}</td>
                             <td class="text-center">
@@ -53,9 +53,9 @@
                             </td>
                             <td class="text-center">
                                 @if ($user->tiene_bloqueo_activo)
-                                    <span class="badge-estado badge-si">Sí</span>
+                                    <span class="badge-base badge-si">Sí</span>
                                 @else
-                                    <span class="badge-estado badge-no">No</span>
+                                    <span class="badge-base badge-no">No</span>
                                 @endif
                             </td>
 
@@ -75,11 +75,6 @@
         </div>
     </div>
 @stop
-@section('footer')
-    <div class="text-center">
-        Biblioteca del IESTP“Pedro P. Díaz” | Copyright &copy; {{ date('Y') }}
-    </div>
-@stop
 @section('js')
     <script>
         $(document).ready(function() {
@@ -89,7 +84,15 @@
                 },
                 pageLength: 10,
                 lengthChange: false,
-                responsive: true
+                responsive: true,
+                order: [
+                    [0, 'desc']
+                ],
+                columnDefs: [{
+                    targets: 0,
+                    visible: false,
+                    searchable: false
+                }]
             });
         });
     </script>

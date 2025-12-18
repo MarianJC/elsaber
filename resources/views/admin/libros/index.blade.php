@@ -9,7 +9,7 @@
         </h1>
 
         <a href="{{ route('libros.create') }}" class="btn btn-info">
-            <i class="fas fa-plus-circle"></i> Nuevo libro
+            <i class="fas fa-plus-circle"></i> Nuevo Libro
         </a>
     </div>
 @stop
@@ -26,6 +26,7 @@
             <table id="tablaLibros" class="table table-hover table-bordered align-middle">
                 <thead class="text-center">
                     <tr>
+                        <th style="display:none">ID</th>
                         <th>Portada</th>
                         <th>Título</th>
                         <th>Autor</th>
@@ -38,6 +39,7 @@
                 <tbody>
                     @foreach ($libros as $l)
                         <tr>
+                            <td style="display:none">{{ $l->id }}</td>
                             <td class="text-center">
                                 @if ($l->portada)
                                     <img src="{{ asset('storage/' . $l->portada) }}" alt="Portada"
@@ -52,9 +54,9 @@
 
                             <td class="text-center">
                                 @if ($l->tipo === 'fisico')
-                                    <span class="badge-tipo badge-fisico">Físico</span>
+                                    <span class="badge-base badge-fisico">Físico</span>
                                 @else
-                                    <span class="badge-tipo badge-digital">Digital</span>
+                                    <span class="badge-base badge-digital">Digital</span>
                                 @endif
                             </td>
 
@@ -106,11 +108,7 @@
         </div>
     </div>
 @stop
-@section('footer')
-    <div class="text-center">
-        Biblioteca del IESTP“Pedro P. Díaz” |  Copyright &copy; {{ date('Y') }} 
-    </div>
-@stop
+
 @section('js')
     <script>
         $(document).ready(function() {
@@ -120,7 +118,15 @@
                 },
                 pageLength: 10,
                 lengthChange: false,
-                responsive: true
+                responsive: true,
+                order: [
+                    [0, 'desc']
+                ],
+                columnDefs: [{
+                    targets: 0,
+                    visible: false,
+                    searchable: false
+                }]
             });
         });
     </script>

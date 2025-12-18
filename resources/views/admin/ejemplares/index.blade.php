@@ -26,6 +26,7 @@
             <table id="tablaEjemplares" class="table table-hover table-bordered align-middle">
                 <thead class="text-center">
                     <tr>
+                        <th style="display:none">ID</th>
                         <th>Código</th>
                         <th>Libro</th>
                         <th>Estado</th>
@@ -36,11 +37,12 @@
                 <tbody>
                     @foreach ($ejemplares as $e)
                         <tr>
+                            <td style="display:none">{{ $e->id }}</td>
                             <td>{{ $e->codigo }}</td>
                             <td>{{ $e->libro->titulo }}</td>
 
                             <td class="text-center">
-                                <span class="badge-estado badge-{{ $e->estado }}">
+                                <span class="badge-base badge-{{ $e->estado }}">
                                     {{ ucfirst($e->estado) }}
                                 </span>
                             </td>
@@ -98,12 +100,6 @@
     </div>
 @stop
 
-@section('footer')
-    <div class="text-center">
-        Biblioteca del IESTP“Pedro P. Díaz” | Copyright &copy; {{ date('Y') }} 
-    </div>
-@stop
-
 @section('js')
     <script>
         $(document).ready(function() {
@@ -113,7 +109,15 @@
                 },
                 pageLength: 10,
                 lengthChange: false,
-                responsive: true
+                responsive: true,
+                order: [
+                    [0, 'desc']
+                ],
+                columnDefs: [{
+                    targets: 0,
+                    visible: false,
+                    searchable: false
+                }]
             });
         });
     </script>

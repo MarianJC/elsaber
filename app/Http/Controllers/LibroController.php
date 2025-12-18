@@ -15,7 +15,9 @@ class LibroController extends Controller
      */
     public function index(Request $request)
     {
-        $libros = Libro::with('categorias')->get();
+        $libros = Libro::with('categorias')
+        ->orderBy('id', 'desc')
+        ->get();
 
         if ($request->has('export') && $request->export == 'excel') {
             return Excel::download(new LibrosExport, 'libros.xlsx');

@@ -28,14 +28,17 @@
 {{-- Últimos añadidos --}}
 <div class="mb-5">
     <h3 class="mb-3">Últimos añadidos</h3>
-    <div class="d-flex overflow-auto gap-3 py-2">
+    <div class="row g-3">
         @foreach($ultimos as $libro)
-        <div class="card catalogo-card flex-shrink-0" style="width: 14rem;">
-            <img src="{{ $libro->portada ? asset('storage/'.$libro->portada) : 'https://ui-avatars.com/api/?name='.$libro->titulo }}" class="card-img-top">
-            <div class="card-body d-flex flex-column">
-                <h6 class="card-title">{{ $libro->titulo }}</h6>
-                <p class="card-text text-muted">{{ $libro->autor }}</p>
-                <a href="{{ route('usuario.libro.detalle', $libro) }}" class="btn btn-primary mt-auto btn-sm">Ver</a>
+        <div class="col-6 col-md-3 col-lg-2">
+            <div class="card h-100 catalogo-card">
+                <img src="{{ $libro->portada ? asset('storage/' . $libro->portada) : 'https://ui-avatars.com/api/?name=' . $libro->titulo }}"
+                     class="card-img-top" style="height: 200px; object-fit: cover;">
+                <div class="card-body d-flex flex-column">
+                    <h6 class="card-title">{{ $libro->titulo }}</h6>
+                    <p class="card-text text-muted">{{ $libro->autor }}</p>
+                    <a href="{{ route('usuario.libro.detalle', $libro) }}" class="btn btn-primary mt-auto btn-sm">Ver</a>
+                </div>
             </div>
         </div>
         @endforeach
@@ -46,14 +49,17 @@
 @foreach($categorias as $categoria)
 <div class="mb-5">
     <h3 class="mb-3">{{ $categoria->nombre }}</h3>
-    <div class="d-flex overflow-auto gap-3 py-2">
+    <div class="row g-3">
         @foreach($categoria->libros as $libro)
-        <div class="card catalogo-card flex-shrink-0" style="width: 14rem;">
-            <img src="{{ $libro->portada ? asset('storage/'.$libro->portada) : 'https://ui-avatars.com/api/?name='.$libro->titulo }}" class="card-img-top">
-            <div class="card-body d-flex flex-column">
-                <h6 class="card-title">{{ $libro->titulo }}</h6>
-                <p class="card-text text-muted">{{ $libro->autor }}</p>
-                <a href="{{ route('usuario.libro.detalle', $libro) }}" class="btn btn-primary mt-auto btn-sm">Ver</a>
+        <div class="col-6 col-md-3 col-lg-2">
+            <div class="card h-100 catalogo-card">
+                <img src="{{ $libro->portada ? asset('storage/'.$libro->portada) : 'https://ui-avatars.com/api/?name='.$libro->titulo }}" 
+                     class="card-img-top" style="height:200px; object-fit:cover;">
+                <div class="card-body d-flex flex-column">
+                    <h6 class="card-title">{{ $libro->titulo }}</h6>
+                    <p class="card-text text-muted">{{ $libro->autor }}</p>
+                    <a href="{{ route('usuario.libro.detalle', $libro) }}" class="btn btn-primary mt-auto btn-sm">Ver</a>
+                </div>
             </div>
         </div>
         @endforeach

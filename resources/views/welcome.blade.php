@@ -17,7 +17,7 @@
         <div class="flex flex-col items-center justify-center min-h-screen bg-black bg-opacity-40">
             <!-- Main Title -->
             <h1 class="text-5xl font-bold text-white text-center mb-4">
-                BIBLIOTECA "PEDRO P. DIAZ""
+                BIBLIOTECA "EL SABER"
             </h1>
             <h2 class="text-xl text-white text-center mb-8">
                 Todo el universo de la lectura, al alcance de tu mano digital.
@@ -37,7 +37,7 @@
                             <a href="{{ route('register') }}"
                                 class="w-56 text-center py-3 text-white font-semibold rounded-full 
                     hover:opacity-90 hover:scale-105 transform transition duration-300"
-                                style="background-color: #000016;">
+                                style="background-color: #021328;">
                                 Registrarse
                             </a>
                         @endif

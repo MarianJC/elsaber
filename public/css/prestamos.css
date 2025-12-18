@@ -1,0 +1,59 @@
+
+            /* Card moderno */
+            .card {
+                background-color: #fff;
+                border: none;
+                box-shadow: 0 8px 20px rgba(4, 20, 44, 0.08);
+            }
+
+            /* Tabla moderna */
+            #prestamosTable {
+                border-radius: 0.8rem;
+                overflow: hidden;
+            }
+
+            #prestamosTable tbody tr:hover {
+                background-color: #f0f8fa;
+                transition: background 0.3s;
+            }
+
+            #prestamosTable th {
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            .badge {
+                font-weight: 600;
+                font-size: 0.85rem;
+            }
+
+            /* Buscador visual */
+            #customSearch {
+                border-radius: 0.6rem;
+                padding: 0.5rem 1rem;
+                border: 1px solid #cce3e3;
+                box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+            }
+
+            /* ============================
+           SOLICITUDES
+           ============================ */
+
+            /* Pendiente */
+            .badge-pendiente {
+                background-color: #fff4cc;
+                color: #856404;
+            }
+
+            /* Cancelada */
+            .badge-cancelada {
+                background-color: #fde2e2;
+                color: #842029;
+            }
+
+            /* Convertida */
+            .badge-convertida {
+                background-color: #d4f8d1;
+                color: #1e6b2a;
+            }

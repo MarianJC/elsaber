@@ -63,7 +63,7 @@ html, body {
 }
 
 .right h2 {
-    color: #040424;
+    color: #021328;
     text-align: center;
     margin-bottom: 0;
 }
@@ -85,7 +85,7 @@ html, body {
 
 .right label {
     font-weight: bold;
-    color: #000016;
+    color: #021328;
 }
 
 .right input {
@@ -99,7 +99,7 @@ html, body {
 .right button {
     width: 100%;
     padding: 11px;
-    background-color: #000016;
+    background-color: #021328;
     color: #fff;
     border: none;
     border-radius: 8px;
@@ -108,7 +108,7 @@ html, body {
 }
 
 .right button:hover {
-    background-color: #0e132c;
+    background-color: #061F3E;
     transform: scale(1.02);
 }
 
@@ -118,7 +118,7 @@ html, body {
 }
 
 .register a {
-    color: #000016;
+    color: #021328;
     text-decoration: none;
     font-weight: bold;
 }

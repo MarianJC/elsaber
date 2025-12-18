@@ -23,6 +23,7 @@
             <table id="tablaPrestamos" class="table table-hover table-bordered align-middle">
                 <thead class="text-center">
                     <tr>
+                        <th>#</th>
                         <th>Usuario</th>
                         <th>Libro</th>
                         <th>Ejemplar</th>
@@ -37,6 +38,7 @@
                 <tbody>
                     @foreach ($prestamos as $p)
                         <tr>
+                            <td>PR-{{ str_pad($p->id, 6, '0', STR_PAD_LEFT) }}</td>
                             <td>{{ $p->usuario->name }}</td>
                             <td>{{ $p->libro->titulo }}</td>
                             <td>{{ $p->ejemplar->codigo }}</td>
@@ -46,7 +48,7 @@
 
                             <td class="text-center">
                                 <span
-                                    class="badge-prestamo 
+                                    class="badge-base 
                                  {{ $p->estado === 'activo' ? 'badge-activo' : ($p->estado === 'devuelto' ? 'badge-devuelto' : 'badge-extraviado') }}">
                                     {{ ucfirst($p->estado) }}
                                 </span>
@@ -70,11 +72,6 @@
         </div>
     </div>
 @stop
-@section('footer')
-    <div class="text-center">
-        Biblioteca del IESTP“Pedro P. Díaz” | Copyright &copy; {{ date('Y') }} 
-    </div>
-@stop
 @section('js')
     <script>
         $(document).ready(function() {
@@ -84,7 +81,8 @@
                 },
                 pageLength: 10,
                 lengthChange: false,
-                responsive: true
+                responsive: true,
+                order: [[0, 'desc']]
             });
         });
     </script>

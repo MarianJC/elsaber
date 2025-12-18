@@ -19,10 +19,10 @@
             </a>
         </div>
         <div class="card-body">
-
             <table id="tablaSolicitudes" class="table table-hover table-bordered align-middle">
                 <thead class="text-center">
                     <tr>
+                        <th>#</th>
                         <th>Usuario</th>
                         <th>Libro</th>
                         <th>Ejemplar</th>
@@ -34,13 +34,14 @@
                 <tbody>
                     @foreach ($solicitudes as $s)
                         <tr>
+                            <td>SO-{{ str_pad($s->id, 6, '0', STR_PAD_LEFT) }}</td>
                             <td>{{ $s->usuario->name }}</td>
                             <td>{{ $s->libro->titulo }}</td>
                             <td>{{ $s->ejemplar->codigo }}</td>
 
                             <td class="text-center">
                                 <span
-                                    class="badge-solicitud 
+                                    class="badge-base 
                             {{ $s->estado === 'pendiente' ? 'badge-pendiente' : ($s->estado === 'cancelada' ? 'badge-cancelada' : 'badge-convertida') }}">
                                     {{ ucfirst($s->estado) }}
                                 </span>
@@ -60,13 +61,7 @@
                     @endforeach
                 </tbody>
             </table>
-
         </div>
-    </div>
-@stop
-@section('footer')
-    <div class="text-center">
-        Biblioteca del IESTP“Pedro P. Díaz” | Copyright &copy; {{ date('Y') }} 
     </div>
 @stop
 @section('js')
@@ -78,7 +73,8 @@
                 },
                 pageLength: 10,
                 lengthChange: false,
-                responsive: true
+                responsive: true,
+                order: [[0, 'desc']]
             });
         });
     </script>

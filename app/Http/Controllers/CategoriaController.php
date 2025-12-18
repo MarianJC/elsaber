@@ -13,7 +13,7 @@ class CategoriaController extends Controller
      */
     public function index(Request $request)
     {
-        $categorias = Categoria::all();
+        $categorias = Categoria::orderBy('id', 'desc')->get();
 
         if ($request->has('export') && $request->export == 'excel') {
             return Excel::download(new CategoriasExport, 'categorias.xlsx');

@@ -5,7 +5,7 @@
 @section('content_header')
 <div class="d-flex align-items-center">
     <i class="fas fa-edit fa-lg mr-2"></i>
-    <h1 class="mb-0">Editar libro</h1>
+    <h1 class="mb-0">Editar Libro</h1>
 </div>
 @endsection
 
@@ -24,7 +24,7 @@
 
                     <div class="row">
                         <div class="col-md-6 form-group">
-                            <label>Título</label>
+                            <label>Título:</label>
                             <input type="text"
                                    name="titulo"
                                    class="form-control form-control-md"
@@ -33,7 +33,7 @@
                         </div>
 
                         <div class="col-md-6 form-group">
-                            <label>Autor</label>
+                            <label>Autor:</label>
                             <input type="text"
                                    name="autor"
                                    class="form-control form-control-md"
@@ -43,7 +43,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Sinopsis</label>
+                        <label>Sinopsis:</label>
                         <textarea name="sinopsis"
                                   class="form-control form-control-md"
                                   rows="2"
@@ -52,7 +52,7 @@
 
                     <div class="row">
                         <div class="col-md-6 form-group">
-                            <label>Tipo</label>
+                            <label>Tipo:</label>
                             <select name="tipo"
                                     class="form-control form-control-md">
                                 <option value="fisico" {{ $libro->tipo == 'fisico' ? 'selected' : '' }}>Físico</option>
@@ -61,7 +61,7 @@
                         </div>
 
                         <div class="col-md-6 form-group">
-                            <label>ID Google Drive</label>
+                            <label>ID Google Drive:</label>
                             <input type="text"
                                    name="drive_file_id"
                                    class="form-control form-control-md"
@@ -70,7 +70,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Categorías</label>
+                        <label>Categorías:</label>
                         <div class="row">
                             @foreach($categorias as $c)
                                 <div class="col-md-4">
@@ -92,7 +92,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Portada</label>
+                        <label>Portada:</label>
                         <input type="file"
                                name="portada"
                                class="form-control form-control-md">

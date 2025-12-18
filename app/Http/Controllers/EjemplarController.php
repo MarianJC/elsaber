@@ -14,7 +14,9 @@ class EjemplarController extends Controller
      */
     public function index(Request $request)
     {
-        $ejemplares = Ejemplar::with('libro')->get();
+        $ejemplares = Ejemplar::with('libro')
+        ->orderBy('id', 'desc')
+        ->get();
 
         if ($request->has('export') && $request->export == 'excel') {
         return Excel::download(new EjemplaresExport, 'ejemplares.xlsx');
